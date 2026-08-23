@@ -6,7 +6,7 @@ import type { WeightEntry } from "@/lib/types";
 
 export function WeightChart({ entries }: { entries: WeightEntry[] }) {
   const smoothed = smoothWeights(entries);
-  const data = entries.map((e, i) => ({ date: e.date, raw: e.weightKg, trend: smoothed[i] }));
+  const data = entries.map((e, i) => ({ date: e.date, raw: e.weightKg, trend: smoothed[i] ?? e.weightKg }));
   const values = data.flatMap((d) => [d.raw, d.trend]);
   const min = Math.min(...values) - 0.5;
   const max = Math.max(...values) + 0.5;

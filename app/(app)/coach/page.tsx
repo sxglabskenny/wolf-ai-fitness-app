@@ -7,7 +7,7 @@ import { CoachCardView } from "@/components/coach/CoachCardView";
 import { FoodScannerSheet } from "@/components/coach/FoodScannerSheet";
 import { useAppStore } from "@/store/useAppStore";
 import { getCoachReply } from "@/lib/ai/coach";
-import { DEMO_GOALS, DEMO_MEAL_OPTIONS, DEMO_WEEKLY_REVIEW } from "@/lib/data/demo-data";
+import { DEMO_MEAL_OPTIONS, DEMO_WEEKLY_REVIEW } from "@/lib/data/demo-data";
 import { remainingKcal, remainingProteinG } from "@/lib/ai/nutrition";
 import type { CoachMessage } from "@/lib/types";
 
@@ -30,7 +30,6 @@ export default function CoachPage() {
   const pushChatMessage = useAppStore((s) => s.pushChatMessage);
   const applyMeal = useAppStore((s) => s.applyMeal);
   const applyPizzaPlan = useAppStore((s) => s.applyPizzaPlan);
-  const increaseStepsTarget = useAppStore((s) => s.increaseStepsTarget);
   const goals = useAppStore((s) => s.goals);
   const steps = useAppStore((s) => s.steps);
   const weightHistory = useAppStore((s) => s.weightHistory);
